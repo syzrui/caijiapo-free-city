@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蔡家坡 · 自由城 | CAIJIAPO FREE CITY</title>
+<meta name="description" content="蔡家坡 · 自由城 — 基于真实地理数据的开放世界驾驶、飞行与铁路模拟。单文件离线可玩，也可在线直接进入。">
+<style>
+  :root{
+    --bg:#0d1014; --panel:#141a21; --panel-2:#1a222c; --line:#26313d;
+    --ink:#eef3f8; --ink-2:#a8b6c6; --ink-3:#6f7f91;
+    --accent:#ffc531; --accent-2:#ff8a3d; --link:#7cc4ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh; background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(255,138,61,.16), transparent 60%),
+      radial-gradient(900px 500px at 0% 0%, rgba(124,196,255,.10), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column;
+  }
+  a{color:inherit; text-decoration:none}
+  .wrap{width:min(1120px, calc(100% - 48px)); margin:0 auto;}
+
+  header{padding:28px 0 8px; display:flex; align-items:center; justify-content:space-between; gap:16px}
+  .brand{display:flex; align-items:center; gap:12px}
+  .brand svg{width:40px; height:30px; color:var(--accent)}
+  .brand strong{font-size:18px; letter-spacing:.04em}
+  .brand small{display:block; font-size:10px; letter-spacing:.32em; color:var(--ink-3); margin-top:1px}
+  header nav{display:flex; gap:22px; font-size:13px; color:var(--ink-2)}
+  header nav a:hover{color:var(--accent)}
+
+  .hero{padding:56px 0 28px}
+  .eyebrow{font-size:12px; letter-spacing:.34em; color:var(--accent); margin:0 0 14px}
+  h1{margin:0; font-size:clamp(40px, 7vw, 76px); line-height:1.04; letter-spacing:.02em; font-weight:800}
+  h1 em{font-style:normal; color:var(--accent)}
+  .lede{margin:20px 0 0; max-width:44em; font-size:16px; line-height:1.85; color:var(--ink-2)}
+  .stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+  .stats span{font-size:12.5px; color:var(--ink-2); border:1px solid var(--line); background:rgba(255,255,255,.02); padding:6px 12px; border-radius:999px}
+
+  section{padding:26px 0}
+  .sec-head{display:flex; align-items:baseline; gap:12px; margin:0 0 16px}
+  .sec-head h2{margin:0; font-size:20px; letter-spacing:.06em}
+  .sec-head span{font-size:12px; letter-spacing:.22em; color:var(--ink-3)}
+
+  .card{
+    position:relative; display:grid; grid-template-columns: 1.15fr 1fr; gap:0;
+    border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    background:linear-gradient(180deg, var(--panel), var(--panel-2));
+    transition:border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .card:hover{border-color:rgba(255,197,49,.55); transform:translateY(-2px); box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .shot{position:relative; min-height:300px; background:#0a0d11}
+  .shot img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s}
+  .card:hover .shot img{transform:scale(1.035)}
+  .shot::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent 55%, rgba(20,26,33,.92))}
+  .ver{position:absolute; z-index:2; top:16px; left:16px; background:var(--accent); color:#161206; font-weight:800; font-size:12.5px; letter-spacing:.1em; padding:5px 11px; border-radius:8px}
+  .meta{position:relative; padding:32px 30px 28px; display:flex; flex-direction:column; gap:14px}
+  .meta .tag{font-size:11.5px; letter-spacing:.26em; color:var(--accent)}
+  .meta h3{margin:0; font-size:28px; letter-spacing:.02em}
+  .meta p{margin:0; font-size:14px; line-height:1.8; color:var(--ink-2)}
+  .meta ul{margin:2px 0 0; padding:0; list-style:none; display:grid; gap:7px; font-size:13.5px; color:var(--ink-2)}
+  .meta li::before{content:"—"; color:var(--accent); margin-right:9px; opacity:.8}
+  .actions{margin-top:auto; padding-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:14px}
+  .btn{display:inline-flex; align-items:center; gap:9px; font-size:15px; font-weight:700; letter-spacing:.04em;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#1a1305;
+    padding:12px 22px; border-radius:12px; transition:filter .2s, transform .2s}
+  .btn:hover{filter:brightness(1.07); transform:translateY(-1px)}
+  .btn:focus-visible, .ghost:focus-visible, a:focus-visible{outline:2px solid var(--link); outline-offset:3px}
+  .ghost{font-size:13.5px; color:var(--link)}
+  .ghost:hover{text-decoration:underline}
+
+  .roadmap{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px}
+  .future{border:1px dashed var(--line); border-radius:16px; padding:22px; color:var(--ink-3); background:rgba(255,255,255,.012)}
+  .future b{display:block; font-size:22px; color:var(--ink-2); letter-spacing:.06em; margin-bottom:6px; font-weight:700}
+  .future span{font-size:13px; line-height:1.7}
+
+  footer{margin-top:auto; padding:34px 0 42px; font-size:12px; color:var(--ink-3); border-top:1px solid var(--line)}
+  footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 28px}
+  footer a{color:var(--ink-2)}
+  footer a:hover{color:var(--accent)}
+
+  @media (max-width: 860px){
+    .card{grid-template-columns:1fr}
+    .shot{min-height:220px}
+    .shot::after{background:linear-gradient(180deg, transparent 55%, rgba(20,26,33,.95))}
+    .roadmap{grid-template-columns:1fr}
+    header nav{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 56 42" aria-hidden="true"><path fill="currentColor" d="M0 36 21 4h10L10 36zm16 0L37 4h10L26 36zm16 0 13-20 10 20Z"/></svg>
+      <div><strong>蔡家坡 · 自由城</strong><small>CAIJIAPO FREE CITY</small></div>
+    </div>
+    <nav>
+      <a href="#versions">版本</a>
+      <a href="https://github.com/syzrui/caijiapo-free-city" target="_blank" rel="noopener">源码仓库</a>
+      <a href="V1/CREDITS.md">数据署名</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">OPEN WORLD · DRIVING · RAIL · FLIGHT</p>
+    <h1>把整座蔡家坡<br>装进<em>一个网页</em>。</h1>
+    <p class="lede">从岐山大道出发，驾车驶入 G30 连霍高速，在岐山站与蔡家坡站之间乘高铁、坐陇海铁路，下渭河开快艇，再从空中俯瞰整片河谷。全部基于真实地理数据构建，不需要安装，不需要登录。</p>
+    <div class="stats">
+      <span>27.2 × 38.4 km 实景范围</span>
+      <span>3,634 条道路</span>
+      <span>53,288 栋建筑</span>
+      <span>Copernicus GLO-30 高程</span>
+      <span>Sentinel-2 真彩影像</span>
+      <span>WebGL 2 · 单文件离线</span>
+    </div>
+  </div>
+
+  <section id="versions">
+    <div class="sec-head"><h2>版本</h2><span>VERSIONS</span></div>
+    <a class="card" href="V1/index.html" aria-label="进入 V1">
+      <div class="shot">
+        <img src="V1/preview/drive.jpg" alt="岐山大道驾驶画面" loading="lazy">
+        <span class="ver">V1</span>
+      </div>
+      <div class="meta">
+        <span class="tag">CURRENT RELEASE</span>
+        <h3>蔡家坡 · 自由城 V1</h3>
+        <p>首个小版本：陆、水、空三种出行方式，两座车站与两条铁路线，外加可旋转的卫星立体地形。建议使用电脑 Chrome / Edge 搭配键鼠游玩。</p>
+        <ul>
+          <li>出生在岐山大道，W 出发，空格手刹，F 上下车</li>
+          <li>按 M 选站，按 G 自动驶入 G30 高速</li>
+          <li>按 5 开飞机、6 滑翔伞、B 进入卫星立体地图</li>
+        </ul>
+        <div class="actions">
+          <span class="btn">进入 V1 →</span>
+          <a class="ghost" href="https://github.com/syzrui/caijiapo-free-city/tree/main/V1" target="_blank" rel="noopener">查看版本说明</a>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>后续版本</h2><span>ROADMAP</span></div>
+    <div class="roadmap">
+      <div class="future"><b>V2</b><span>下一版开发中，发布后会出现在这里。</span></div>
+      <div class="future"><b>V3</b><span>规划中的更远期版本，预留位置。</span></div>
+      <div class="future"><b>更快更高</b><span>每个版本都是独立静态站点，互不影响，可随时回看旧版。</span></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 syzrui · 地图与遥感数据：OpenStreetMap contributors / Copernicus DEM / Sentinel-2 · 详见 <a href="V1/CREDITS.md">CREDITS.md</a></span>
+    <span>托管于 <a href="https://github.com/syzrui/caijiapo-free-city" target="_blank" rel="noopener">GitHub Pages</a></span>
+  </div>
+</footer>
+</body>
+</html>

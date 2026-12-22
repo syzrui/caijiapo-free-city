@@ -1,0 +1,29 @@
+# 蔡家坡 · 自由城 / CAIJIAPO FREE CITY
+
+把整座蔡家坡装进一个网页：基于真实地理数据构建的开放世界驾驶、铁路、航空小游戏。单文件离线可玩，也可直接在线进入。
+
+**在线游玩**：https://syzrui.github.io/caijiapo-free-city/
+
+## 版本目录
+
+仓库按版本分目录存放，每个版本都是独立的静态站点，新增版本不影响旧版。
+
+| 版本 | 入口 | 说明 |
+| --- | --- | --- |
+| V1 | [V1/index.html](V1/index.html) | 首个版本：陆 / 水 / 空出行、两站乘车、G30 高速、卫星立体地形。详见 [V1/README.md](V1/README.md) 与 [V1/CREDITS.md](V1/CREDITS.md) |
+
+规划中：`V2/`、`V3/` 发布后会在根目录 [index.html](index.html) 中增加入口卡片。
+
+## 部署方式
+
+- 托管：GitHub Pages，源为 `main` 分支根目录。
+- 根目录 `index.html` 是版本选择页；各版本入口为 `V1/index.html`。
+- 新增版本：复制本项目到 `V2/`（`Vn/`），更新根目录 `index.html` 与 README 的版本表，提交推送即可。
+
+## 数据与署名
+
+- OpenStreetMap contributors（ODbL）
+- Copernicus GLO-30 DEM
+- Sentinel-2 真彩影像（2026-12-03）
+
+各版本详细出处见对应目录的 `CREDITS.md`。

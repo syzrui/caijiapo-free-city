@@ -34,45 +34,64 @@
   header nav{display:flex; gap:22px; font-size:13px; color:var(--ink-2)}
   header nav a:hover{color:var(--accent)}
 
-  .hero{padding:56px 0 28px}
+  .hero{padding:52px 0 24px}
   .eyebrow{font-size:12px; letter-spacing:.34em; color:var(--accent); margin:0 0 14px}
   h1{margin:0; font-size:clamp(40px, 7vw, 76px); line-height:1.04; letter-spacing:.02em; font-weight:800}
   h1 em{font-style:normal; color:var(--accent)}
-  .lede{margin:20px 0 0; max-width:44em; font-size:16px; line-height:1.85; color:var(--ink-2)}
+  .lede{margin:20px 0 0; max-width:46em; font-size:16px; line-height:1.85; color:var(--ink-2)}
   .stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
   .stats span{font-size:12.5px; color:var(--ink-2); border:1px solid var(--line); background:rgba(255,255,255,.02); padding:6px 12px; border-radius:999px}
 
-  section{padding:26px 0}
+  section{padding:24px 0}
   .sec-head{display:flex; align-items:baseline; gap:12px; margin:0 0 16px}
   .sec-head h2{margin:0; font-size:20px; letter-spacing:.06em}
   .sec-head span{font-size:12px; letter-spacing:.22em; color:var(--ink-3)}
 
   .card{
-    position:relative; display:grid; grid-template-columns: 1.15fr 1fr; gap:0;
+    position:relative; display:grid; grid-template-columns: 1.18fr 1fr; gap:0;
     border:1px solid var(--line); border-radius:18px; overflow:hidden;
     background:linear-gradient(180deg, var(--panel), var(--panel-2));
     transition:border-color .25s, transform .25s, box-shadow .25s;
   }
   .card:hover{border-color:rgba(255,197,49,.55); transform:translateY(-2px); box-shadow:0 18px 50px rgba(0,0,0,.45)}
-  .shot{position:relative; min-height:300px; background:#0a0d11}
+  .shot{position:relative; min-height:320px; background:#0a0d11}
   .shot img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s}
   .card:hover .shot img{transform:scale(1.035)}
   .shot::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent 55%, rgba(20,26,33,.92))}
   .ver{position:absolute; z-index:2; top:16px; left:16px; background:var(--accent); color:#161206; font-weight:800; font-size:12.5px; letter-spacing:.1em; padding:5px 11px; border-radius:8px}
-  .meta{position:relative; padding:32px 30px 28px; display:flex; flex-direction:column; gap:14px}
+  .ver.cur{background:linear-gradient(135deg, var(--accent), var(--accent-2))}
+  .ver.old{background:#26313d; color:#dbe6f2}
+  .badge-new{position:absolute; z-index:2; top:16px; left:70px; background:rgba(13,16,20,.72); border:1px solid rgba(255,197,49,.6); color:var(--accent); font-size:11.5px; letter-spacing:.14em; padding:5px 10px; border-radius:8px; backdrop-filter:blur(4px)}
+  .meta{position:relative; padding:32px 30px 28px; display:flex; flex-direction:column; gap:13px}
   .meta .tag{font-size:11.5px; letter-spacing:.26em; color:var(--accent)}
   .meta h3{margin:0; font-size:28px; letter-spacing:.02em}
+  .meta h3 small{font-size:15px; font-weight:500; color:var(--ink-2); margin-left:10px; letter-spacing:.06em}
   .meta p{margin:0; font-size:14px; line-height:1.8; color:var(--ink-2)}
   .meta ul{margin:2px 0 0; padding:0; list-style:none; display:grid; gap:7px; font-size:13.5px; color:var(--ink-2)}
   .meta li::before{content:"—"; color:var(--accent); margin-right:9px; opacity:.8}
-  .actions{margin-top:auto; padding-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:14px}
+  .actions{margin-top:auto; padding-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:16px}
   .btn{display:inline-flex; align-items:center; gap:9px; font-size:15px; font-weight:700; letter-spacing:.04em;
     background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#1a1305;
     padding:12px 22px; border-radius:12px; transition:filter .2s, transform .2s}
   .btn:hover{filter:brightness(1.07); transform:translateY(-1px)}
-  .btn:focus-visible, .ghost:focus-visible, a:focus-visible{outline:2px solid var(--link); outline-offset:3px}
+  .btn.plain{background:transparent; color:var(--ink); border:1px solid var(--line)}
+  .btn.plain:hover{border-color:rgba(255,197,49,.55)}
   .ghost{font-size:13.5px; color:var(--link)}
   .ghost:hover{text-decoration:underline}
+  .btn:focus-visible, .ghost:focus-visible, a:focus-visible{outline:2px solid var(--link); outline-offset:3px}
+
+  .gallery{display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:14px}
+  .gallery a{position:relative; display:block; border-radius:14px; overflow:hidden; border:1px solid var(--line); aspect-ratio:16/10; background:#0a0d11}
+  .gallery img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .45s}
+  .gallery a:hover img{transform:scale(1.06)}
+  .gallery span{position:absolute; left:0; right:0; bottom:0; padding:22px 12px 9px; font-size:12.5px; letter-spacing:.03em; background:linear-gradient(transparent, rgba(5,8,11,.92))}
+  .gallery em{display:block; font-style:normal; font-size:10.5px; color:var(--ink-3); letter-spacing:.12em; margin-top:2px}
+
+  .card.compact{grid-template-columns: 330px 1fr}
+  .card.compact .shot{min-height:210px}
+  .card.compact .meta{padding:24px 28px 22px; gap:10px}
+  .card.compact h3{font-size:22px}
+  .card.compact p{font-size:13.5px}
 
   .roadmap{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px}
   .future{border:1px dashed var(--line); border-radius:16px; padding:22px; color:var(--ink-3); background:rgba(255,255,255,.012)}
@@ -85,9 +104,10 @@
   footer a:hover{color:var(--accent)}
 
   @media (max-width: 860px){
-    .card{grid-template-columns:1fr}
-    .shot{min-height:220px}
+    .card, .card.compact{grid-template-columns:1fr}
+    .shot, .card.compact .shot{min-height:220px}
     .shot::after{background:linear-gradient(180deg, transparent 55%, rgba(20,26,33,.95))}
+    .gallery{grid-template-columns:repeat(2, 1fr)}
     .roadmap{grid-template-columns:1fr}
     header nav{display:none}
   }
@@ -102,19 +122,22 @@
     </div>
     <nav>
       <a href="#versions">版本</a>
+      <a href="#v2-shots">街景</a>
       <a href="https://github.com/syzrui/caijiapo-free-city" target="_blank" rel="noopener">源码仓库</a>
-      <a href="V1/CREDITS.md">数据署名</a>
+      <a href="V2/CREDITS.md">数据署名</a>
     </nav>
   </header>
 
   <div class="hero">
     <p class="eyebrow">OPEN WORLD · DRIVING · RAIL · FLIGHT</p>
     <h1>把整座蔡家坡<br>装进<em>一个网页</em>。</h1>
-    <p class="lede">从岐山大道出发，驾车驶入 G30 连霍高速，在岐山站与蔡家坡站之间乘高铁、坐陇海铁路，下渭河开快艇，再从空中俯瞰整片河谷。全部基于真实地理数据构建，不需要安装，不需要登录。</p>
+    <p class="lede">从老城自强路出发，向东驶过人民路步行街、金三角商业街与蔡家坡站前广场，再一路开上 G30 连霍高速。乘西宝高铁、坐陇海铁路，下渭河开快艇，开飞机、玩滑翔伞，最后从卫星立体地形上俯瞰整片河谷。全部基于真实地理数据构建，不需要安装，不需要登录。</p>
     <div class="stats">
       <span>27.2 × 38.4 km 实景范围</span>
       <span>3,634 条道路</span>
       <span>53,288 栋建筑</span>
+      <span>272 个可搜索地点</span>
+      <span>66 间细化店面</span>
       <span>Copernicus GLO-30 高程</span>
       <span>Sentinel-2 真彩影像</span>
       <span>WebGL 2 · 单文件离线</span>
@@ -122,23 +145,51 @@
   </div>
 
   <section id="versions">
-    <div class="sec-head"><h2>版本</h2><span>VERSIONS</span></div>
-    <a class="card" href="V1/index.html" aria-label="进入 V1">
+    <div class="sec-head"><h2>当前版本</h2><span>LATEST</span></div>
+    <a class="card" href="V2/index.html" aria-label="进入 V2">
       <div class="shot">
-        <img src="V1/preview/drive.jpg" alt="岐山大道驾驶画面" loading="lazy">
-        <span class="ver">V1</span>
+        <img src="V2/preview/drive.jpg" alt="自强路驾驶画面" loading="lazy">
+        <span class="ver cur">V2</span>
+        <span class="badge-new">城区更新</span>
       </div>
       <div class="meta">
-        <span class="tag">CURRENT RELEASE</span>
-        <h3>蔡家坡 · 自由城 V1</h3>
-        <p>首个小版本：陆、水、空三种出行方式，两座车站与两条铁路线，外加可旋转的卫星立体地形。建议使用电脑 Chrome / Edge 搭配键鼠游玩。</p>
+        <span class="tag">CURRENT RELEASE · 2026-12-23</span>
+        <h3>蔡家坡 · 自由城 V2 <small>城区更新</small></h3>
+        <p>把老城真正填满：自强路沿街店面与金三角商业步行街，蔡家坡站前广场与高铁站，新纪元酒店、盛世国际影城、汽车客运站、时代天街、水城三国小镇，以及可以开车过河的岐蔡大桥。建议使用电脑 Chrome / Edge 搭配键鼠游玩。</p>
         <ul>
-          <li>出生在岐山大道，W 出发，空格手刹，F 上下车</li>
-          <li>按 M 选站，按 G 自动驶入 G30 高速</li>
-          <li>按 5 开飞机、6 滑翔伞、B 进入卫星立体地图</li>
+          <li>按 M 搜索 272 个地点：128 个村落聚落、39 个小区、5 处加油站，点击图钉可看参考经纬度</li>
+          <li>66 间细化店面分布在人民路步行街、金三角和自强路，部分店名及顺序为模拟</li>
+          <li>进入商业街或车站默认第一人称，按 C 切回第三人称；按 L 开关附近地标</li>
         </ul>
         <div class="actions">
-          <span class="btn">进入 V1 →</span>
+          <span class="btn">进入 V2 →</span>
+          <a class="ghost" href="https://github.com/syzrui/caijiapo-free-city/tree/main/V2" target="_blank" rel="noopener">查看版本说明</a>
+          <a class="ghost" href="V2/REFERENCES.md">街景依据与精度说明</a>
+        </div>
+      </div>
+    </a>
+
+    <div class="gallery" id="v2-shots">
+      <a href="V2/index.html"><img src="V2/preview/pedestrian.jpg" alt="人民路商业步行街" loading="lazy"><span>人民路商业步行街<em>PEDESTRIAN STREET</em></span></a>
+      <a href="V2/index.html"><img src="V2/preview/town.jpg" alt="水城三国小镇" loading="lazy"><span>水城三国小镇<em>SHUICHENG TOWN</em></span></a>
+      <a href="V2/index.html"><img src="V2/preview/station-4.jpg" alt="蔡家坡站" loading="lazy"><span>蔡家坡站 · 老站<em>CAIJIAPO STATION</em></span></a>
+      <a href="V2/index.html"><img src="V2/preview/bridge.jpg" alt="岐蔡大桥" loading="lazy"><span>岐蔡大桥<em>QICAI BRIDGE</em></span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>历史版本</h2><span>ARCHIVE</span></div>
+    <a class="card compact" href="V1/index.html" aria-label="进入 V1">
+      <div class="shot">
+        <img src="V1/preview/drive.jpg" alt="V1 岐山大道驾驶画面" loading="lazy">
+        <span class="ver old">V1</span>
+      </div>
+      <div class="meta">
+        <span class="tag">INITIAL RELEASE · 2026-12-22</span>
+        <h3>蔡家坡 · 自由城 V1</h3>
+        <p>首个版本，出生在岐山大道：陆、水、空三种出行方式，岐山站与蔡家坡站两座车站，G30 高速辅助驶入，可旋转的卫星立体地形。</p>
+        <div class="actions">
+          <span class="btn plain">进入 V1 →</span>
           <a class="ghost" href="https://github.com/syzrui/caijiapo-free-city/tree/main/V1" target="_blank" rel="noopener">查看版本说明</a>
         </div>
       </div>
@@ -148,16 +199,16 @@
   <section>
     <div class="sec-head"><h2>后续版本</h2><span>ROADMAP</span></div>
     <div class="roadmap">
-      <div class="future"><b>V2</b><span>下一版开发中，发布后会出现在这里。</span></div>
-      <div class="future"><b>V3</b><span>规划中的更远期版本，预留位置。</span></div>
-      <div class="future"><b>更快更高</b><span>每个版本都是独立静态站点，互不影响，可随时回看旧版。</span></div>
+      <div class="future"><b>V3</b><span>下一版开发中，发布后会出现在这里。</span></div>
+      <div class="future"><b>版本独立</b><span>每个版本都是独立静态站点，互不影响，可随时回看旧版。</span></div>
+      <div class="future"><b>离线单文件</b><span>每个版本的 <code>index.html</code> 双击即可离线游玩，无需联网。</span></div>
     </div>
   </section>
 </div>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 syzrui · 地图与遥感数据：OpenStreetMap contributors / Copernicus DEM / Sentinel-2 · 详见 <a href="V1/CREDITS.md">CREDITS.md</a></span>
+    <span>© 2026 syzrui · 地图与遥感数据：OpenStreetMap contributors / Copernicus DEM / Sentinel-2 · 详见 <a href="V2/CREDITS.md">CREDITS.md</a></span>
     <span>托管于 <a href="https://github.com/syzrui/caijiapo-free-city" target="_blank" rel="noopener">GitHub Pages</a></span>
   </div>
 </footer>

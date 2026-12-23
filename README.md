@@ -10,20 +10,22 @@
 
 | 版本 | 入口 | 说明 |
 | --- | --- | --- |
-| V1 | [V1/index.html](V1/index.html) | 首个版本：陆 / 水 / 空出行、两站乘车、G30 高速、卫星立体地形。详见 [V1/README.md](V1/README.md) 与 [V1/CREDITS.md](V1/CREDITS.md) |
+| **V2（当前）** | [V2/index.html](V2/index.html) | 城区更新：272 个可搜索地点、66 间细化店面、第一人称街区与地标系统、岐蔡大桥。详见 [V2/README.md](V2/README.md)、[V2/REFERENCES.md](V2/REFERENCES.md) |
+| V1 | [V1/index.html](V1/index.html) | 首个版本：陆 / 水 / 空出行、两站乘车、G30 高速、卫星立体地形。详见 [V1/README.md](V1/README.md) |
 
-规划中：`V2/`、`V3/` 发布后会在根目录 [index.html](index.html) 中增加入口卡片。
+规划中：`V3/` 发布后会在根目录 [index.html](index.html) 中增加入口卡片。
 
 ## 部署方式
 
 - 托管：GitHub Pages，源为 `main` 分支根目录。
-- 根目录 `index.html` 是版本选择页；各版本入口为 `V1/index.html`。
-- 新增版本：复制本项目到 `V2/`（`Vn/`），更新根目录 `index.html` 与 README 的版本表，提交推送即可。
+- 根目录 `index.html` 是版本选择页；各版本入口为 `Vn/index.html`。
+- 新增版本：将新版本完整内容放入 `Vn/`，更新根目录 `index.html` 与 README 的版本表，提交推送即可。
 
 ## 数据与署名
 
 - OpenStreetMap contributors（ODbL）
 - Copernicus GLO-30 DEM
 - Sentinel-2 真彩影像（2026-12-03）
+- 东亚建筑数据、CMAB 等（见各版本 CREDITS）
 
 各版本详细出处见对应目录的 `CREDITS.md`。

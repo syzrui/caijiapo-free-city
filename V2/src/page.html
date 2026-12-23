@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>蔡家坡 · 自由城 | CAIJIAPO DRIVE</title>
+<style>/*style*/</style></head><body>
+<canvas id="game"></canvas>
+<div id="cabin" hidden></div>
+<div id="overview" hidden>
+<div id="rotate"></div><div id="pins"></div>
+<div class="geoTitle"><small>CAIJIAPO　 /　 TERRAIN</small><h1>蔡家坡全域地形</h1><span>黄色为参考镇界，蓝色为主要水系</span></div>
+<div class="maptools"><button class="mapbtn" id="reliefScale"></button><button class="mapbtn" id="resetView">复位</button><button class="mapbtn" id="back">返回游戏　B</button></div>
+<div class="geoBottom">拖动旋转　·　右键平移　·　滚轮缩放　·　点击地名直达<p>© OpenStreetMap contributors　 /　 Copernicus DEM · Sentinel-2　2026.12.03</p></div>
+</div>
+<div id="hud">
+<header>
+<div id="brand"><svg viewBox="0 0 56 42"><path d="M0 36 21 4h10L10 36zm16 0L37 4h10L26 36zm16 0 13-20 10 20Z"/></svg><div><strong>蔡家坡</strong><small>CAIJIAPO</small></div><span id="zone">自由探索</span></div>
+<canvas id="compass" width="620" height="94"></canvas>
+<nav><button id="time" title="切换时段"></button><button id="garage" title="切换出行方式 (V)"></button><button id="atlas" title="全域地图 (M)"></button><button id="help" title="操作指南 (H)"></button><button id="sound" title="开关声音"></button></nav>
+</header>
+<div id="notice"></div>
+<button id="minimap" title="打开地图 M"><canvas id="radar" width="480" height="480"></canvas><div id="location"><b id="street"></b><span id="area"></span></div></button>
+<div id="keys"></div>
+<div id="dash"><canvas id="dial" width="520" height="410"></canvas><div id="model"></div></div>
+<div id="target"></div>
+</div>
+<div id="touch"><div><button data-key="a">◀</button><button data-key="d">▶</button></div><div><button data-key="s">▼</button><button data-key="w">▲</button><button data-key="f">F</button><button data-key="q">升</button><button data-key="e">降</button></div></div>
+<section id="overlay" hidden>
+<div id="panel">
+<div id="heading"><div><small>CAIJIAPO　 /　 FREE ROAM</small><h1 id="title"></h1></div><button id="close">×</button></div>
+<div id="content"></div>
+</div></section>
+<div id="loading"><div>蔡 家 坡<small>CAIJIAPO　/　正在铺设道路与山河</small></div></div>
+<script>/*app*/</script>
+</body></html>

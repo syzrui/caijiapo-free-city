@@ -10,10 +10,11 @@
 
 | 版本 | 入口 | 说明 |
 | --- | --- | --- |
-| **V2（当前）** | [V2/index.html](V2/index.html) | 城区更新：272 个可搜索地点、66 间细化店面、第一人称街区与地标系统、岐蔡大桥。详见 [V2/README.md](V2/README.md)、[V2/REFERENCES.md](V2/REFERENCES.md) |
+| **V3（当前）** | [V3/index.html](V3/index.html) | 实景建模更新：蔡一小、蔡二小、高级中学，新纪元酒店傍晚窗灯、岐山紫园酒店，龚刘村 / 桃园村 / 肖家村；286 个可搜索地点、69 间细化店面、路网查询与逐段车道数据（[world/roads.csv](V3/world/roads.csv)）。详见 [V3/README.md](V3/README.md)、[V3/REFERENCES.md](V3/REFERENCES.md) |
+| V2 | [V2/index.html](V2/index.html) | 城区更新：272 个可搜索地点、66 间细化店面、第一人称街区与地标系统、岐蔡大桥。详见 [V2/README.md](V2/README.md)、[V2/REFERENCES.md](V2/REFERENCES.md) |
 | V1 | [V1/index.html](V1/index.html) | 首个版本：陆 / 水 / 空出行、两站乘车、G30 高速、卫星立体地形。详见 [V1/README.md](V1/README.md) |
 
-规划中：`V3/` 发布后会在根目录 [index.html](index.html) 中增加入口卡片。
+规划中：`V4/` 发布后会在根目录 [index.html](index.html) 中增加入口卡片。
 
 ## 部署方式
 

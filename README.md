@@ -10,7 +10,8 @@
 
 | 版本 | 入口 | 说明 |
 | --- | --- | --- |
-| **V3.1（当前）** | [V3.1/index.html](V3.1/index.html) | V3 基础之上的部分更新：补充和修正了部分地点、建筑与细节，加入电脑端鼠标直接环顾（Alt 暂停跟随）；可搜索地点 299 个、细化店面 77 间、3,652 条折线。详见 [V3.1/README.md](V3.1/README.md)、[V3.1/REFERENCES.md](V3.1/REFERENCES.md) |
+| **V3.2s（当前）** | [V3.2s/index.html](V3.2s/index.html) | V3.1 基础之上的部分更新：补充和修正了部分地点、建筑与细节。详见 [V3.2s/README.md](V3.2s/README.md)、[V3.2s/REFERENCES.md](V3.2s/REFERENCES.md) |
+| V3.1 | [V3.1/index.html](V3.1/index.html) | V3 基础之上的部分更新：补充和修正了部分地点、建筑与细节，加入电脑端鼠标直接环顾（Alt 暂停跟随）；可搜索地点 299 个、细化店面 77 间、3,652 条折线。详见 [V3.1/README.md](V3.1/README.md)、[V3.1/REFERENCES.md](V3.1/REFERENCES.md) |
 | V3 | [V3/index.html](V3/index.html) | 实景建模更新：蔡一小、蔡二小、高级中学，新纪元酒店傍晚窗灯、岐山紫园酒店，龚刘村 / 桃园村 / 肖家村；286 个可搜索地点、69 间细化店面、路网查询与逐段车道数据（[world/roads.csv](V3/world/roads.csv)） |
 | V2 | [V2/index.html](V2/index.html) | 城区更新：272 个可搜索地点、66 间细化店面、第一人称街区与地标系统、岐蔡大桥。详见 [V2/README.md](V2/README.md)、[V2/REFERENCES.md](V2/REFERENCES.md) |
 | V1 | [V1/index.html](V1/index.html) | 首个版本：陆 / 水 / 空出行、两站乘车、G30 高速、卫星立体地形。详见 [V1/README.md](V1/README.md) |

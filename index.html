@@ -61,7 +61,7 @@
   .ver{position:absolute; z-index:2; top:16px; left:16px; background:var(--accent); color:#161206; font-weight:800; font-size:12.5px; letter-spacing:.1em; padding:5px 11px; border-radius:8px}
   .ver.cur{background:linear-gradient(135deg, var(--accent), var(--accent-2))}
   .ver.old{background:#26313d; color:#dbe6f2}
-  .badge-new{position:absolute; z-index:2; top:16px; left:84px; background:rgba(13,16,20,.72); border:1px solid rgba(255,197,49,.6); color:var(--accent); font-size:11.5px; letter-spacing:.14em; padding:5px 10px; border-radius:8px; backdrop-filter:blur(4px)}
+  .badge-new{position:absolute; z-index:2; top:16px; left:98px; background:rgba(13,16,20,.72); border:1px solid rgba(255,197,49,.6); color:var(--accent); font-size:11.5px; letter-spacing:.14em; padding:5px 10px; border-radius:8px; backdrop-filter:blur(4px)}
   .meta{position:relative; padding:32px 30px 28px; display:flex; flex-direction:column; gap:13px}
   .meta .tag{font-size:11.5px; letter-spacing:.26em; color:var(--accent)}
   .meta h3{margin:0; font-size:28px; letter-spacing:.02em}
@@ -81,13 +81,6 @@
   .ghost{font-size:13.5px; color:var(--link)}
   .ghost:hover{text-decoration:underline}
   .btn:focus-visible, .ghost:focus-visible, a:focus-visible{outline:2px solid var(--link); outline-offset:3px}
-
-  .gallery{display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:14px}
-  .gallery a{position:relative; display:block; border-radius:14px; overflow:hidden; border:1px solid var(--line); aspect-ratio:16/10; background:#0a0d11}
-  .gallery img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .45s}
-  .gallery a:hover img{transform:scale(1.06)}
-  .gallery span{position:absolute; left:0; right:0; bottom:0; padding:22px 12px 9px; font-size:12.5px; letter-spacing:.03em; background:linear-gradient(transparent, rgba(5,8,11,.92))}
-  .gallery em{display:block; font-style:normal; font-size:10.5px; color:var(--ink-3); letter-spacing:.12em; margin-top:2px}
 
   .archive{display:grid; gap:14px}
   .card.compact{grid-template-columns: 330px 1fr}
@@ -111,7 +104,6 @@
     .card, .card.compact{grid-template-columns:1fr}
     .shot, .card.compact .shot{min-height:220px}
     .shot::after{background:linear-gradient(180deg, transparent 55%, rgba(20,26,33,.95))}
-    .gallery{grid-template-columns:repeat(2, 1fr)}
     .roadmap{grid-template-columns:1fr}
     header nav{display:none}
   }
@@ -126,9 +118,8 @@
     </div>
     <nav>
       <a href="#versions">版本</a>
-      <a href="#v31-shots">街景</a>
       <a href="https://github.com/syzrui/caijiapo-free-city" target="_blank" rel="noopener">源码仓库</a>
-      <a href="V3.1/CREDITS.md">数据署名</a>
+      <a href="V3.2s/CREDITS.md">数据署名</a>
     </nav>
   </header>
 
@@ -152,39 +143,48 @@
   <section id="versions">
     <div class="sec-head"><h2>当前版本</h2><span>LATEST</span></div>
     <div class="card">
-      <a class="shot" href="V3.1/index.html" aria-label="进入 V3.1">
+      <a class="shot" href="V3.2s/index.html" aria-label="进入 V3.2s">
         <img src="V3.1/preview/overview.jpg" alt="蔡家坡卫星全貌与立体地形" loading="lazy">
-        <span class="ver cur">V3.1</span>
+        <span class="ver cur">V3.2s</span>
         <span class="badge-new">部分更新</span>
       </a>
       <div class="meta">
-        <span class="tag">CURRENT RELEASE · 2026-12-24</span>
-        <h3><a href="V3.1/index.html">蔡家坡 · 自由城 V3.1 <small>部分更新</small></a></h3>
-        <p>本版在 V3 基础上进行部分更新：补充和修正了部分地点、建筑与细节，并加入电脑端鼠标直接环顾。其余内容与 V3 基本一致。建议使用电脑 Chrome / Edge 搭配键鼠游玩。</p>
+        <span class="tag">CURRENT RELEASE · 2026-12-25</span>
+        <h3><a href="V3.2s/index.html">蔡家坡 · 自由城 V3.2s <small>部分更新</small></a></h3>
+        <p>本版在 V3.1 基础上进行部分更新：补充和修正了部分地点、建筑与细节。其余内容与 V3.1 基本一致，游玩方式不变。建议使用电脑 Chrome / Edge 搭配键鼠游玩。</p>
         <ul>
-          <li>在 V3 基础上进行部分更新，可搜索地点增至 299 个，细化店面增至 77 间</li>
-          <li>补充和修正了部分地点与道路细节，全图共 3,652 条道路折线</li>
-          <li>电脑上移动鼠标即可环顾，指针到屏幕边缘时按住 Alt 暂停跟随；触屏仍为拖动</li>
+          <li>在 V3.1 基础上进行部分更新，补充和修正了部分地点、建筑与细节</li>
+          <li>地图范围、出行方式与离线单文件特性保持不变</li>
+          <li>建议使用电脑 Chrome / Edge 搭配键鼠游玩</li>
         </ul>
         <div class="actions">
-          <a class="btn" href="V3.1/index.html">进入 V3.1 →</a>
-          <a class="ghost" href="https://github.com/syzrui/caijiapo-free-city/tree/main/V3.1" target="_blank" rel="noopener">查看版本说明</a>
-          <a class="ghost" href="V3.1/REFERENCES.md">建模依据与精度说明</a>
+          <a class="btn" href="V3.2s/index.html">进入 V3.2s →</a>
+          <a class="ghost" href="https://github.com/syzrui/caijiapo-free-city/tree/main/V3.2s" target="_blank" rel="noopener">查看版本说明</a>
+          <a class="ghost" href="V3.2s/REFERENCES.md">建模依据与精度说明</a>
         </div>
       </div>
-    </div>
-
-    <div class="gallery" id="v31-shots">
-      <a href="V3.1/index.html"><img src="V3.1/preview/first.jpg" alt="蔡家坡第一小学" loading="lazy"><span>蔡家坡第一小学<em>FIRST PRIMARY SCHOOL</em></span></a>
-      <a href="V3.1/index.html"><img src="V3.1/preview/school-air.jpg" alt="高中校园俯瞰" loading="lazy"><span>高中校园俯瞰<em>SENIOR HIGH · AERIAL</em></span></a>
-      <a href="V3.1/index.html"><img src="V3.1/preview/hour-1.jpg" alt="新纪元酒店 · 傍晚" loading="lazy"><span>新纪元酒店 · 傍晚<em>HOTEL AT DUSK</em></span></a>
-      <a href="V3.1/index.html"><img src="V3.1/preview/ziyuan.jpg" alt="岐山紫园酒店" loading="lazy"><span>岐山紫园酒店<em>ZIYUAN HOTEL</em></span></a>
     </div>
   </section>
 
   <section>
     <div class="sec-head"><h2>历史版本</h2><span>ARCHIVE</span></div>
     <div class="archive">
+      <div class="card compact">
+        <a class="shot" href="V3.1/index.html" aria-label="进入 V3.1">
+          <img src="V3.1/preview/first.jpg" alt="V3.1 蔡家坡第一小学" loading="lazy">
+          <span class="ver old">V3.1</span>
+        </a>
+        <div class="meta">
+          <span class="tag">MINOR UPDATE · 2026-12-24</span>
+          <h3><a href="V3.1/index.html">蔡家坡 · 自由城 V3.1</a></h3>
+          <p>在 V3 基础上进行部分更新：补充和修正了部分地点、建筑与细节，并加入电脑端鼠标直接环顾；299 个可搜索地点、77 间细化店面、3,652 条道路折线。</p>
+          <div class="actions">
+            <a class="btn plain" href="V3.1/index.html">进入 V3.1 →</a>
+            <a class="ghost" href="https://github.com/syzrui/caijiapo-free-city/tree/main/V3.1" target="_blank" rel="noopener">查看版本说明</a>
+          </div>
+        </div>
+      </div>
+
       <div class="card compact">
         <a class="shot" href="V3/index.html" aria-label="进入 V3">
           <img src="V3/preview/hour-1.jpg" alt="V3 新纪元酒店傍晚窗灯" loading="lazy">
@@ -247,7 +247,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 syzrui · 地图与遥感数据：OpenStreetMap contributors / Copernicus DEM / Sentinel-2 · 详见 <a href="V3.1/CREDITS.md">CREDITS.md</a></span>
+    <span>© 2026 syzrui · 地图与遥感数据：OpenStreetMap contributors / Copernicus DEM / Sentinel-2 · 详见 <a href="V3.2s/CREDITS.md">CREDITS.md</a></span>
     <span>托管于 <a href="https://github.com/syzrui/caijiapo-free-city" target="_blank" rel="noopener">GitHub Pages</a></span>
   </div>
 </footer>

@@ -7,6 +7,8 @@ let parked = null,
   view = 0,
   lookPointer = null,
   lastLook = -Infinity,
+  mouseMode = 'hover',
+  dragLook = null,
   assist = false,
   cruise = 0,
   snap = true,
@@ -184,6 +186,10 @@ function action(k) {
     return;
   }
   if (k === 'escape') {
+    if (mouseMode === 'fps') {
+      setMouseMode('free');
+      return;
+    }
     closePanel();
     return;
   }
@@ -192,6 +198,10 @@ function action(k) {
     return;
   }
   if (panel) return;
+  if (k === 'z') {
+    toggleMouseCapture();
+    return;
+  }
   if (k === 'l') toggleLabels();
   if (k === 'f') interact();
   if (k === 'c') {
@@ -265,21 +275,132 @@ for (let b of document.querySelectorAll('[data-key]')) {
   };
   b.onpointercancel = b.onpointerup = () => (pressed[k] = false);
 }
-// Unpressed mouse motion turns the camera. Touch and pen still need a captured drag.
+// Mouse look has three modes, switched by the top-right button or the Z key:
+//   hover — original behaviour: moving the mouse over the canvas turns the camera (no press)
+//   free  — ordinary visible cursor: click UI normally, hold the left button and drag to look
+//   fps   — pointer lock: camera follows raw mouse movement, Z / Esc releases back to free
+const MOUSE_LABEL = { hover: '鼠标：悬停转向', free: '鼠标：自由拖动', fps: '鼠标：FPS 锁定' };
+const MOUSE_TITLE = {
+  hover: '鼠标视角：悬停转向（移动鼠标即环顾）· 点击按钮或按 Z 切换',
+  free: '鼠标视角：自由鼠标（指针可见，按住左键拖动环顾）· 点击按钮或按 Z 切换',
+  fps: '鼠标视角：FPS 锁定（鼠标完全跟随）· 按 Z 或 Esc 释放鼠标',
+};
+const MOUSE_TIP = {
+  hover: '点击此按钮或按 <kbd>Z</kbd> 切换：悬停转向 → <b>自由鼠标</b> → <b>FPS 锁定</b>',
+  free: '<b>自由鼠标</b>：可点击按钮/界面，按住左键拖动环顾 · 按 <kbd>Z</kbd> 切到 FPS',
+  fps: '<b>FPS 锁定</b>：移动鼠标即环顾 · 按 <kbd>Z</kbd> 或 <kbd>Esc</kbd> 释放鼠标',
+};
+const MOUSE_ANNOUNCE = {
+  hover: '鼠标：悬停转向（移动鼠标即环顾）',
+  free: '自由鼠标：指针已释放，按住左键拖动环顾 · 按 Z 切换 FPS',
+  fps: 'FPS 锁定：移动鼠标环顾 · 按 Z 或 Esc 释放鼠标',
+};
+const gameCanvas = $('game');
+const pointerLocked = () => document.pointerLockElement === gameCanvas;
+let lockPending = false;
+function applyMouseUI() {
+  const b = $('mouseBtn');
+  if (b) {
+    b.innerHTML = icon('mouse') + '<span>' + MOUSE_LABEL[mouseMode] + '</span><kbd>Z</kbd>';
+    b.dataset.mode = mouseMode;
+    b.title = MOUSE_TITLE[mouseMode];
+  }
+  const tip = $('mouseTip');
+  if (tip) tip.innerHTML = MOUSE_TIP[mouseMode];
+  if (gameCanvas) gameCanvas.style.cursor = mouseMode === 'fps' ? 'none' : mouseMode === 'free' ? (dragLook ? 'grabbing' : 'grab') : 'crosshair';
+}
+function lockFailed() {
+  lockPending = false;
+  if (mouseMode === 'fps' && !pointerLocked()) {
+    setMouseMode('free', true);
+    announce('浏览器未允许锁定鼠标 · 已切换为自由鼠标（按住左键拖动环顾）');
+  }
+}
+function setMouseMode(m, quiet) {
+  if (!MOUSE_LABEL[m]) return;
+  mouseMode = m;
+  resetLook();
+  if (m === 'fps') {
+    if (!pointerLocked()) {
+      lockPending = true;
+      try {
+        const req = gameCanvas.requestPointerLock && gameCanvas.requestPointerLock();
+        if (req && req.catch) req.catch(lockFailed);
+      } catch (e) {
+        lockFailed();
+      }
+    }
+  } else {
+    lockPending = false;
+    if (pointerLocked()) document.exitPointerLock();
+  }
+  applyMouseUI();
+  if (!quiet) announce(MOUSE_ANNOUNCE[m]);
+}
+function cycleMouseMode() {
+  const order = ['hover', 'free', 'fps'];
+  setMouseMode(order[(order.indexOf(mouseMode) + 1) % order.length]);
+}
+function toggleMouseCapture() {
+  setMouseMode(mouseMode === 'fps' ? 'free' : 'fps');
+}
+document.addEventListener('pointerlockchange', () => {
+  if (pointerLocked()) {
+    lockPending = false;
+    mouseMode = 'fps';
+    resetLook();
+    applyMouseUI();
+    announce(MOUSE_ANNOUNCE.fps);
+  } else if (mouseMode === 'fps') {
+    setMouseMode('free', true);
+    announce('已释放鼠标 · 自由鼠标模式（按 Z 或点右上角按钮可重新锁定）');
+  }
+});
+document.addEventListener('pointerlockerror', lockFailed);
+// FPS mode: raw mouse movement drives the camera as long as the pointer is locked.
+document.addEventListener('mousemove', (e) => {
+  if (!pointerLocked() || mouseMode !== 'fps' || panel || overview) return;
+  lookDelta(clamp(e.movementX || 0, -160, 160), clamp(e.movementY || 0, -160, 160));
+});
 // The first event after a UI transition establishes a new origin, never a rotation.
 function resetLook() {
   lookPointer = null;
+  if (dragLook) {
+    dragLook = null;
+    if (gameCanvas && mouseMode === 'free') gameCanvas.style.cursor = 'grab';
+  }
 }
-const gameCanvas = $('game');
+function endDragLook() {
+  dragLook = null;
+  applyMouseUI();
+}
 function beginLook(e) {
   if (panel || overview || e.altKey) return;
+  if (e.pointerType === 'mouse' && mouseMode !== 'hover') return;
   lookPointer = { id: e.pointerId, mouse: e.pointerType === 'mouse', x: e.clientX, y: e.clientY };
 }
+function lookDelta(dx, dy) {
+  if (!dx && !dy) return;
+  lastLook = performance.now();
+  if (!P.mode) P.yaw += dx * 0.006;
+  else orbit = Math.atan2(sin(orbit + dx * 0.006), cos(orbit + dx * 0.006));
+  tilt = clamp(tilt + dy * (view === 2 ? -0.004 : 0.004), view === 2 ? -1.28 : -0.25, 1.28);
+}
 gameCanvas.onpointerenter = (e) => {
-  if (e.pointerType === 'mouse') beginLook(e);
+  if (e.pointerType === 'mouse' && mouseMode === 'hover') beginLook(e);
 };
 gameCanvas.onpointerdown = (e) => {
-  if (e.pointerType === 'mouse' || panel || overview || (lookPointer && !lookPointer.mouse)) return;
+  if (panel || overview) return;
+  if (e.pointerType === 'mouse') {
+    if (mouseMode !== 'free' || e.button !== 0) return;
+    dragLook = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    try {
+      gameCanvas.setPointerCapture(e.pointerId);
+    } catch (err) {}
+    gameCanvas.style.cursor = 'grabbing';
+    return;
+  }
+  if (lookPointer && !lookPointer.mouse) return;
   gameCanvas.setPointerCapture(e.pointerId);
   beginLook(e);
 };
@@ -288,29 +409,61 @@ gameCanvas.onpointerleave =
   gameCanvas.onlostpointercapture =
     (e) => {
       if (e.pointerId === lookPointer?.id) resetLook();
+      if (e.pointerId === dragLook?.id) endDragLook();
     };
 gameCanvas.onpointerup = (e) => {
   if (e.pointerType !== 'mouse' && e.pointerId === lookPointer?.id) resetLook();
+  if (e.pointerId === dragLook?.id) endDragLook();
 };
 gameCanvas.onpointermove = (e) => {
   if (panel || overview || e.altKey) {
     resetLook();
     return;
   }
-  if (!lookPointer) {
-    if (e.pointerType === 'mouse') beginLook(e);
-    return;
-  }
+  if (e.pointerType === 'mouse') {
+    if (mouseMode === 'fps') return;
+    if (mouseMode === 'free') {
+      if (!dragLook || e.pointerId !== dragLook.id) return;
+      const dx = e.clientX - dragLook.x,
+        dy = e.clientY - dragLook.y;
+      dragLook.x = e.clientX;
+      dragLook.y = e.clientY;
+      lookDelta(dx, dy);
+      return;
+    }
+    if (!lookPointer) {
+      beginLook(e);
+      return;
+    }
+  } else if (!lookPointer) return;
   if (e.pointerId !== lookPointer.id) return;
   const dx = e.clientX - lookPointer.x,
     dy = e.clientY - lookPointer.y;
   lookPointer.x = e.clientX;
   lookPointer.y = e.clientY;
-  if (!dx && !dy) return;
-  lastLook = performance.now();
-  if (!P.mode) P.yaw += dx * 0.006;
-  else orbit = Math.atan2(sin(orbit + dx * 0.006), cos(orbit + dx * 0.006));
-  tilt = clamp(tilt + dy * (view === 2 ? -0.004 : 0.004), view === 2 ? -1.28 : -0.25, 1.28);
+  lookDelta(dx, dy);
+};
+$('mouseBtn').onclick = (e) => {
+  e.preventDefault();
+  cycleMouseMode();
+};
+applyMouseUI();
+// Small read-only hook for QA scripts (does not replace the on-screen button or Z key).
+window.__mouse = {
+  get mode() {
+    return mouseMode;
+  },
+  get locked() {
+    return pointerLocked();
+  },
+  get pending() {
+    return lockPending;
+  },
+  get drag() {
+    return !!dragLook;
+  },
+  set: (m, quiet) => setMouseMode(m, quiet),
+  cycle: cycleMouseMode,
 };
 document.addEventListener('visibilitychange', resetLook);
 $('game').onwheel = (e) => {
@@ -551,7 +704,7 @@ function update(dt) {
     o.rotation.set(P.pitch, -P.yaw, P.roll, 'YXZ');
     if (o.wheels) for (let w of o.wheels) w.rotation.x -= (P.v * dt) / 0.36;
   }
-  if ((!lookPointer || lookPointer.mouse) && performance.now() - lastLook > 900 && abs(P.v) > 1.2 && m > 0)
+  if (mouseMode === 'hover' && (!lookPointer || lookPointer.mouse) && performance.now() - lastLook > 900 && abs(P.v) > 1.2 && m > 0)
     orbit *= Math.exp(-dt * 2);
   if (gain) {
     gain.gain.value = soundOn && m !== 0 && m !== 6 ? 0.022 + min(0.034, abs(P.v) * 0.0011) : 0;

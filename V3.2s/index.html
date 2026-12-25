@@ -128,6 +128,68 @@ button svg {
 #time svg {
   color: #ffda75;
 }
+#rightbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+#mouseBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px 0 11px;
+  border-radius: 11px;
+  background: #0c1d2bb8;
+  border: 1px solid #ffffff2e;
+  backdrop-filter: blur(12px);
+  font: 600 13px 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  white-space: nowrap;
+  flex: none;
+}
+#mouseBtn svg {
+  width: 19px;
+  height: 19px;
+}
+#mouseBtn kbd {
+  font-size: 10px;
+  min-width: 17px;
+  padding: 1px 4px;
+  background: #ffffff1f;
+  border-color: #ffffff7a;
+}
+#mouseBtn[data-mode='free'] {
+  border-color: #6fc3ff;
+  color: #cfeaff;
+  box-shadow: 0 0 0 1px #6fc3ff40, 0 2px 10px #0a2a44aa;
+}
+#mouseBtn[data-mode='fps'] {
+  border-color: #7be08d;
+  color: #cdf6d3;
+  box-shadow: 0 0 0 1px #7be08d40, 0 2px 10px #0b2f1aaa;
+}
+#mouseTip {
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #07142196;
+  color: #e8eef4;
+  text-align: right;
+  text-shadow: none;
+  max-width: 360px;
+}
+#mouseTip kbd {
+  font-size: 10px;
+  min-width: 16px;
+  padding: 0 4px;
+  margin: 0 1px;
+}
+#mouseTip b {
+  color: #ffda69;
+  font-weight: 700;
+}
 #compass {
   width: 310px;
   position: absolute;
@@ -497,6 +559,16 @@ body.clean #touch {
   #time {
     display: none;
   }
+  #mouseTip {
+    display: none;
+  }
+  #mouseBtn span {
+    display: none;
+  }
+  #mouseBtn {
+    height: 34px;
+    padding: 0 8px;
+  }
   #brand svg {
     width: 36px;
   }
@@ -805,7 +877,7 @@ body.clean #touch {
 <header>
 <div id="brand"><svg viewBox="0 0 56 42"><path d="M0 36 21 4h10L10 36zm16 0L37 4h10L26 36zm16 0 13-20 10 20Z"/></svg><div><strong>蔡家坡</strong><small>CAIJIAPO</small></div><span id="zone">自由探索</span></div>
 <canvas id="compass" width="620" height="94"></canvas>
-<nav><button id="time" title="切换时段"></button><button id="garage" title="切换出行方式 (V)"></button><button id="atlas" title="全域地图 (M)"></button><button id="help" title="操作指南 (H)"></button><button id="sound" title="开关声音"></button></nav>
+<div id="rightbar"><button id="mouseBtn" title="切换鼠标视角模式 (Z)"></button><nav><button id="time" title="切换时段"></button><button id="garage" title="切换出行方式 (V)"></button><button id="atlas" title="全域地图 (M)"></button><button id="help" title="操作指南 (H)"></button><button id="sound" title="开关声音"></button></nav><div id="mouseTip"></div></div>
 </header>
 <div id="notice"></div>
 <button id="minimap" title="打开地图 M"><canvas id="radar" width="480" height="480"></canvas><div id="location"><b id="street"></b><span id="area"></span></div></button>
@@ -5846,6 +5918,7 @@ const paths = {
   glider: 'M2 11a10 8 0 0 1 20 0Q12 5 2 11Zm0 0 10 9 10-9M8 9l4 11 4-11M12 19v3',
   train: 'M5 15V6q0-3 4-3h6q4 0 4 3v9q0 3-3 3H8q-3 0-3-3M5 11h14M8 15h.1m7.9 0h.1M8 18l-3 4m11-4 3 4M8 6h8',
   pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  mouse: 'M12 3q6 0 6 6v6q0 6-6 6t-6-6V9q0-6 6-6M12 3v7m-6 0h12',
 };
 const icon = (k) => '<svg viewBox="0 0 24 24"><path d="' + paths[k] + '"/></svg>';
 const symbols = ['walk', 'garage', 'garage', 'truck', 'boat', 'plane', 'glider', 'train', 'train'];
@@ -5913,6 +5986,7 @@ function closePanel() {
 }
 function openPanel(key) {
   resetLook();
+  if (typeof mouseMode !== 'undefined' && mouseMode === 'fps') setMouseMode('free', true);
   if (key === panel) {
     closePanel();
     return;
@@ -5966,7 +6040,11 @@ function openPanel(key) {
         ['乘坐列车', '在站前按 F 上车，列车自动行驶。C 切换车窗与外部视角，F 结束乘车并返回出发站。'],
         [
           '地图与相机',
-          '按 B 查看三维地形，M 搜地名，L 开关地标。点图钉定位，点名称直达。电脑移动鼠标环顾，按住 Alt 可暂停跟随。触屏拖动环顾，滚轮拉近拉远。C 切换视角，Tab 隐藏界面。',
+          '按 B 查看三维地形，M 搜地名，L 开关地标。点图钉定位，点名称直达。C 切换视角，Tab 隐藏界面。滚轮拉近拉远。',
+        ],
+        [
+          '鼠标与视角切换',
+          '右上角按钮或按 Z 键循环切换：悬停转向（默认，鼠标移动即环顾）→ 自由鼠标（指针可见，按住左键拖动环顾，可点击按钮/界面）→ FPS 锁定（鼠标完全跟随移动）。FPS 锁定下按 Z 或 Esc 释放鼠标回到自由鼠标。按住 Alt 暂停跟随；触屏直接拖动环顾。打开菜单（H / M / V / B）时自动释放鼠标。',
         ],
         ['行船', '按 4 到最近的水域。地图可直达两河与水库，F 返回岸上。游戏航行范围经过调整。'],
         ['画质与音效', '点击时间切换光照，点击扬声器开启声音。按 P 切换画质，Esc 关闭菜单。'],
@@ -7197,6 +7275,7 @@ function renderRelief() {
 }
 function toggleRelief() {
   closePanel();
+  if (typeof mouseMode !== 'undefined' && mouseMode === 'fps') setMouseMode('free', true);
   overview = !overview;
   $('overview').hidden = !overview;
   $('hud').hidden = overview;
@@ -7259,6 +7338,8 @@ let parked = null,
   view = 0,
   lookPointer = null,
   lastLook = -Infinity,
+  mouseMode = 'hover',
+  dragLook = null,
   assist = false,
   cruise = 0,
   snap = true,
@@ -7436,6 +7517,10 @@ function action(k) {
     return;
   }
   if (k === 'escape') {
+    if (mouseMode === 'fps') {
+      setMouseMode('free');
+      return;
+    }
     closePanel();
     return;
   }
@@ -7444,6 +7529,10 @@ function action(k) {
     return;
   }
   if (panel) return;
+  if (k === 'z') {
+    toggleMouseCapture();
+    return;
+  }
   if (k === 'l') toggleLabels();
   if (k === 'f') interact();
   if (k === 'c') {
@@ -7517,21 +7606,132 @@ for (let b of document.querySelectorAll('[data-key]')) {
   };
   b.onpointercancel = b.onpointerup = () => (pressed[k] = false);
 }
-// Unpressed mouse motion turns the camera. Touch and pen still need a captured drag.
+// Mouse look has three modes, switched by the top-right button or the Z key:
+//   hover — original behaviour: moving the mouse over the canvas turns the camera (no press)
+//   free  — ordinary visible cursor: click UI normally, hold the left button and drag to look
+//   fps   — pointer lock: camera follows raw mouse movement, Z / Esc releases back to free
+const MOUSE_LABEL = { hover: '鼠标：悬停转向', free: '鼠标：自由拖动', fps: '鼠标：FPS 锁定' };
+const MOUSE_TITLE = {
+  hover: '鼠标视角：悬停转向（移动鼠标即环顾）· 点击按钮或按 Z 切换',
+  free: '鼠标视角：自由鼠标（指针可见，按住左键拖动环顾）· 点击按钮或按 Z 切换',
+  fps: '鼠标视角：FPS 锁定（鼠标完全跟随）· 按 Z 或 Esc 释放鼠标',
+};
+const MOUSE_TIP = {
+  hover: '点击此按钮或按 <kbd>Z</kbd> 切换：悬停转向 → <b>自由鼠标</b> → <b>FPS 锁定</b>',
+  free: '<b>自由鼠标</b>：可点击按钮/界面，按住左键拖动环顾 · 按 <kbd>Z</kbd> 切到 FPS',
+  fps: '<b>FPS 锁定</b>：移动鼠标即环顾 · 按 <kbd>Z</kbd> 或 <kbd>Esc</kbd> 释放鼠标',
+};
+const MOUSE_ANNOUNCE = {
+  hover: '鼠标：悬停转向（移动鼠标即环顾）',
+  free: '自由鼠标：指针已释放，按住左键拖动环顾 · 按 Z 切换 FPS',
+  fps: 'FPS 锁定：移动鼠标环顾 · 按 Z 或 Esc 释放鼠标',
+};
+const gameCanvas = $('game');
+const pointerLocked = () => document.pointerLockElement === gameCanvas;
+let lockPending = false;
+function applyMouseUI() {
+  const b = $('mouseBtn');
+  if (b) {
+    b.innerHTML = icon('mouse') + '<span>' + MOUSE_LABEL[mouseMode] + '</span><kbd>Z</kbd>';
+    b.dataset.mode = mouseMode;
+    b.title = MOUSE_TITLE[mouseMode];
+  }
+  const tip = $('mouseTip');
+  if (tip) tip.innerHTML = MOUSE_TIP[mouseMode];
+  if (gameCanvas) gameCanvas.style.cursor = mouseMode === 'fps' ? 'none' : mouseMode === 'free' ? (dragLook ? 'grabbing' : 'grab') : 'crosshair';
+}
+function lockFailed() {
+  lockPending = false;
+  if (mouseMode === 'fps' && !pointerLocked()) {
+    setMouseMode('free', true);
+    announce('浏览器未允许锁定鼠标 · 已切换为自由鼠标（按住左键拖动环顾）');
+  }
+}
+function setMouseMode(m, quiet) {
+  if (!MOUSE_LABEL[m]) return;
+  mouseMode = m;
+  resetLook();
+  if (m === 'fps') {
+    if (!pointerLocked()) {
+      lockPending = true;
+      try {
+        const req = gameCanvas.requestPointerLock && gameCanvas.requestPointerLock();
+        if (req && req.catch) req.catch(lockFailed);
+      } catch (e) {
+        lockFailed();
+      }
+    }
+  } else {
+    lockPending = false;
+    if (pointerLocked()) document.exitPointerLock();
+  }
+  applyMouseUI();
+  if (!quiet) announce(MOUSE_ANNOUNCE[m]);
+}
+function cycleMouseMode() {
+  const order = ['hover', 'free', 'fps'];
+  setMouseMode(order[(order.indexOf(mouseMode) + 1) % order.length]);
+}
+function toggleMouseCapture() {
+  setMouseMode(mouseMode === 'fps' ? 'free' : 'fps');
+}
+document.addEventListener('pointerlockchange', () => {
+  if (pointerLocked()) {
+    lockPending = false;
+    mouseMode = 'fps';
+    resetLook();
+    applyMouseUI();
+    announce(MOUSE_ANNOUNCE.fps);
+  } else if (mouseMode === 'fps') {
+    setMouseMode('free', true);
+    announce('已释放鼠标 · 自由鼠标模式（按 Z 或点右上角按钮可重新锁定）');
+  }
+});
+document.addEventListener('pointerlockerror', lockFailed);
+// FPS mode: raw mouse movement drives the camera as long as the pointer is locked.
+document.addEventListener('mousemove', (e) => {
+  if (!pointerLocked() || mouseMode !== 'fps' || panel || overview) return;
+  lookDelta(clamp(e.movementX || 0, -160, 160), clamp(e.movementY || 0, -160, 160));
+});
 // The first event after a UI transition establishes a new origin, never a rotation.
 function resetLook() {
   lookPointer = null;
+  if (dragLook) {
+    dragLook = null;
+    if (gameCanvas && mouseMode === 'free') gameCanvas.style.cursor = 'grab';
+  }
 }
-const gameCanvas = $('game');
+function endDragLook() {
+  dragLook = null;
+  applyMouseUI();
+}
 function beginLook(e) {
   if (panel || overview || e.altKey) return;
+  if (e.pointerType === 'mouse' && mouseMode !== 'hover') return;
   lookPointer = { id: e.pointerId, mouse: e.pointerType === 'mouse', x: e.clientX, y: e.clientY };
 }
+function lookDelta(dx, dy) {
+  if (!dx && !dy) return;
+  lastLook = performance.now();
+  if (!P.mode) P.yaw += dx * 0.006;
+  else orbit = Math.atan2(sin(orbit + dx * 0.006), cos(orbit + dx * 0.006));
+  tilt = clamp(tilt + dy * (view === 2 ? -0.004 : 0.004), view === 2 ? -1.28 : -0.25, 1.28);
+}
 gameCanvas.onpointerenter = (e) => {
-  if (e.pointerType === 'mouse') beginLook(e);
+  if (e.pointerType === 'mouse' && mouseMode === 'hover') beginLook(e);
 };
 gameCanvas.onpointerdown = (e) => {
-  if (e.pointerType === 'mouse' || panel || overview || (lookPointer && !lookPointer.mouse)) return;
+  if (panel || overview) return;
+  if (e.pointerType === 'mouse') {
+    if (mouseMode !== 'free' || e.button !== 0) return;
+    dragLook = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    try {
+      gameCanvas.setPointerCapture(e.pointerId);
+    } catch (err) {}
+    gameCanvas.style.cursor = 'grabbing';
+    return;
+  }
+  if (lookPointer && !lookPointer.mouse) return;
   gameCanvas.setPointerCapture(e.pointerId);
   beginLook(e);
 };
@@ -7540,29 +7740,61 @@ gameCanvas.onpointerleave =
   gameCanvas.onlostpointercapture =
     (e) => {
       if (e.pointerId === lookPointer?.id) resetLook();
+      if (e.pointerId === dragLook?.id) endDragLook();
     };
 gameCanvas.onpointerup = (e) => {
   if (e.pointerType !== 'mouse' && e.pointerId === lookPointer?.id) resetLook();
+  if (e.pointerId === dragLook?.id) endDragLook();
 };
 gameCanvas.onpointermove = (e) => {
   if (panel || overview || e.altKey) {
     resetLook();
     return;
   }
-  if (!lookPointer) {
-    if (e.pointerType === 'mouse') beginLook(e);
-    return;
-  }
+  if (e.pointerType === 'mouse') {
+    if (mouseMode === 'fps') return;
+    if (mouseMode === 'free') {
+      if (!dragLook || e.pointerId !== dragLook.id) return;
+      const dx = e.clientX - dragLook.x,
+        dy = e.clientY - dragLook.y;
+      dragLook.x = e.clientX;
+      dragLook.y = e.clientY;
+      lookDelta(dx, dy);
+      return;
+    }
+    if (!lookPointer) {
+      beginLook(e);
+      return;
+    }
+  } else if (!lookPointer) return;
   if (e.pointerId !== lookPointer.id) return;
   const dx = e.clientX - lookPointer.x,
     dy = e.clientY - lookPointer.y;
   lookPointer.x = e.clientX;
   lookPointer.y = e.clientY;
-  if (!dx && !dy) return;
-  lastLook = performance.now();
-  if (!P.mode) P.yaw += dx * 0.006;
-  else orbit = Math.atan2(sin(orbit + dx * 0.006), cos(orbit + dx * 0.006));
-  tilt = clamp(tilt + dy * (view === 2 ? -0.004 : 0.004), view === 2 ? -1.28 : -0.25, 1.28);
+  lookDelta(dx, dy);
+};
+$('mouseBtn').onclick = (e) => {
+  e.preventDefault();
+  cycleMouseMode();
+};
+applyMouseUI();
+// Small read-only hook for QA scripts (does not replace the on-screen button or Z key).
+window.__mouse = {
+  get mode() {
+    return mouseMode;
+  },
+  get locked() {
+    return pointerLocked();
+  },
+  get pending() {
+    return lockPending;
+  },
+  get drag() {
+    return !!dragLook;
+  },
+  set: (m, quiet) => setMouseMode(m, quiet),
+  cycle: cycleMouseMode,
 };
 document.addEventListener('visibilitychange', resetLook);
 $('game').onwheel = (e) => {
@@ -7803,7 +8035,7 @@ function update(dt) {
     o.rotation.set(P.pitch, -P.yaw, P.roll, 'YXZ');
     if (o.wheels) for (let w of o.wheels) w.rotation.x -= (P.v * dt) / 0.36;
   }
-  if ((!lookPointer || lookPointer.mouse) && performance.now() - lastLook > 900 && abs(P.v) > 1.2 && m > 0)
+  if (mouseMode === 'hover' && (!lookPointer || lookPointer.mouse) && performance.now() - lastLook > 900 && abs(P.v) > 1.2 && m > 0)
     orbit *= Math.exp(-dt * 2);
   if (gain) {
     gain.gain.value = soundOn && m !== 0 && m !== 6 ? 0.022 + min(0.034, abs(P.v) * 0.0011) : 0;

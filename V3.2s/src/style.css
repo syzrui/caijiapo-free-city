@@ -126,6 +126,68 @@ button svg {
 #time svg {
   color: #ffda75;
 }
+#rightbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+}
+#mouseBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px 0 11px;
+  border-radius: 11px;
+  background: #0c1d2bb8;
+  border: 1px solid #ffffff2e;
+  backdrop-filter: blur(12px);
+  font: 600 13px 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  white-space: nowrap;
+  flex: none;
+}
+#mouseBtn svg {
+  width: 19px;
+  height: 19px;
+}
+#mouseBtn kbd {
+  font-size: 10px;
+  min-width: 17px;
+  padding: 1px 4px;
+  background: #ffffff1f;
+  border-color: #ffffff7a;
+}
+#mouseBtn[data-mode='free'] {
+  border-color: #6fc3ff;
+  color: #cfeaff;
+  box-shadow: 0 0 0 1px #6fc3ff40, 0 2px 10px #0a2a44aa;
+}
+#mouseBtn[data-mode='fps'] {
+  border-color: #7be08d;
+  color: #cdf6d3;
+  box-shadow: 0 0 0 1px #7be08d40, 0 2px 10px #0b2f1aaa;
+}
+#mouseTip {
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #07142196;
+  color: #e8eef4;
+  text-align: right;
+  text-shadow: none;
+  max-width: 360px;
+}
+#mouseTip kbd {
+  font-size: 10px;
+  min-width: 16px;
+  padding: 0 4px;
+  margin: 0 1px;
+}
+#mouseTip b {
+  color: #ffda69;
+  font-weight: 700;
+}
 #compass {
   width: 310px;
   position: absolute;
@@ -494,6 +556,16 @@ body.clean #touch {
   }
   #time {
     display: none;
+  }
+  #mouseTip {
+    display: none;
+  }
+  #mouseBtn span {
+    display: none;
+  }
+  #mouseBtn {
+    height: 34px;
+    padding: 0 8px;
   }
   #brand svg {
     width: 36px;

@@ -13,6 +13,7 @@ const paths = {
   glider: 'M2 11a10 8 0 0 1 20 0Q12 5 2 11Zm0 0 10 9 10-9M8 9l4 11 4-11M12 19v3',
   train: 'M5 15V6q0-3 4-3h6q4 0 4 3v9q0 3-3 3H8q-3 0-3-3M5 11h14M8 15h.1m7.9 0h.1M8 18l-3 4m11-4 3 4M8 6h8',
   pin: 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  mouse: 'M12 3q6 0 6 6v6q0 6-6 6t-6-6V9q0-6 6-6M12 3v7m-6 0h12',
 };
 const icon = (k) => '<svg viewBox="0 0 24 24"><path d="' + paths[k] + '"/></svg>';
 const symbols = ['walk', 'garage', 'garage', 'truck', 'boat', 'plane', 'glider', 'train', 'train'];
@@ -80,6 +81,7 @@ function closePanel() {
 }
 function openPanel(key) {
   resetLook();
+  if (typeof mouseMode !== 'undefined' && mouseMode === 'fps') setMouseMode('free', true);
   if (key === panel) {
     closePanel();
     return;
@@ -133,7 +135,11 @@ function openPanel(key) {
         ['乘坐列车', '在站前按 F 上车，列车自动行驶。C 切换车窗与外部视角，F 结束乘车并返回出发站。'],
         [
           '地图与相机',
-          '按 B 查看三维地形，M 搜地名，L 开关地标。点图钉定位，点名称直达。电脑移动鼠标环顾，按住 Alt 可暂停跟随。触屏拖动环顾，滚轮拉近拉远。C 切换视角，Tab 隐藏界面。',
+          '按 B 查看三维地形，M 搜地名，L 开关地标。点图钉定位，点名称直达。C 切换视角，Tab 隐藏界面。滚轮拉近拉远。',
+        ],
+        [
+          '鼠标与视角切换',
+          '右上角按钮或按 Z 键循环切换：悬停转向（默认，鼠标移动即环顾）→ 自由鼠标（指针可见，按住左键拖动环顾，可点击按钮/界面）→ FPS 锁定（鼠标完全跟随移动）。FPS 锁定下按 Z 或 Esc 释放鼠标回到自由鼠标。按住 Alt 暂停跟随；触屏直接拖动环顾。打开菜单（H / M / V / B）时自动释放鼠标。',
         ],
         ['行船', '按 4 到最近的水域。地图可直达两河与水库，F 返回岸上。游戏航行范围经过调整。'],
         ['画质与音效', '点击时间切换光照，点击扬声器开启声音。按 P 切换画质，Esc 关闭菜单。'],

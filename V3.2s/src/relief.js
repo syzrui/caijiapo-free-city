@@ -136,6 +136,7 @@ function renderRelief() {
 }
 function toggleRelief() {
   closePanel();
+  if (typeof mouseMode !== 'undefined' && mouseMode === 'fps') setMouseMode('free', true);
   overview = !overview;
   $('overview').hidden = !overview;
   $('hud').hidden = overview;
